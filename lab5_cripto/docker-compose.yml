@@ -1,0 +1,52 @@
+version: "3.9"
+
+services:
+  C1:
+    build:
+      context: .
+      target: c1
+    image: c1
+    container_name: C1
+    command: tail -f /dev/null
+    networks:
+      - lab
+
+  C2:
+    build:
+      context: .
+      target: c2
+    image: c2
+    container_name: C2
+    command: tail -f /dev/null
+    networks:
+      - lab
+
+  C3:
+    build:
+      context: .
+      target: c3
+    image: c3
+    container_name: C3
+    command: tail -f /dev/null
+    networks:
+      - lab
+
+  S1:
+    build:
+      context: .
+      target: c4
+    image: c4
+    container_name: S1
+    ports:
+      - "2222:22"
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    restart: unless-stopped
+    networks:
+      - lab
+
+networks:
+  lab:
+    driver: bridge
+  
